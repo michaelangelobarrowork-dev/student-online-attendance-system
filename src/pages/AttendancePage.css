@@ -1,0 +1,174 @@
+.attendance-page { max-width: 900px; }
+
+.attendance-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.attendance-header h1 { font-size: 28px; }
+
+.att-summary {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.att-summary-item {
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  text-align: center;
+  border: 1px solid;
+}
+
+.att-present { background: rgba(74,222,128,0.06); border-color: rgba(74,222,128,0.2); }
+.att-late    { background: rgba(251,191,36,0.06); border-color: rgba(251,191,36,0.2); }
+.att-absent  { background: rgba(248,113,113,0.06); border-color: rgba(248,113,113,0.2); }
+.att-excused { background: rgba(167,139,250,0.06); border-color: rgba(167,139,250,0.2); }
+
+.att-summary-count {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.att-present .att-summary-count { color: var(--green); }
+.att-late .att-summary-count    { color: var(--amber); }
+.att-absent .att-summary-count  { color: var(--red); }
+.att-excused .att-summary-count { color: var(--purple); }
+
+.att-summary-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-3);
+  font-family: var(--font-display);
+}
+
+.bulk-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.bulk-actions .badge { cursor: pointer; transition: var(--transition); }
+.bulk-actions .badge:hover { transform: translateY(-1px); }
+
+.attendance-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.att-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.att-student-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 200px;
+}
+
+.att-num {
+  width: 24px;
+  font-size: 12px;
+  color: var(--text-3);
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.att-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  background: var(--surface-2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--text-2);
+  flex-shrink: 0;
+}
+
+.att-name { font-size: 14px; font-weight: 600; color: var(--text); }
+.att-id   { font-size: 12px; color: var(--text-3); margin-top: 2px; }
+
+.att-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.status-buttons {
+  display: flex;
+  gap: 4px;
+}
+
+.status-btn {
+  padding: 5px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  background: var(--bg-3);
+  border: 1px solid var(--border);
+  color: var(--text-3);
+  font-family: var(--font-display);
+}
+
+.status-btn:hover { border-color: var(--border-2); color: var(--text); }
+
+.status-btn-present.active { background: rgba(74,222,128,0.15); color: var(--green); border-color: rgba(74,222,128,0.4); }
+.status-btn-late.active    { background: rgba(251,191,36,0.15); color: var(--amber); border-color: rgba(251,191,36,0.4); }
+.status-btn-absent.active  { background: rgba(248,113,113,0.15); color: var(--red); border-color: rgba(248,113,113,0.4); }
+.status-btn-excused.active { background: rgba(167,139,250,0.15); color: var(--purple); border-color: rgba(167,139,250,0.4); }
+
+.note-btn {
+  font-size: 12px;
+  color: var(--purple);
+  background: rgba(167,139,250,0.08);
+  border: 1px solid rgba(167,139,250,0.2);
+  border-radius: 6px;
+  padding: 5px 10px;
+  cursor: pointer;
+  transition: var(--transition);
+  font-family: var(--font-body);
+}
+
+.note-btn:hover { background: rgba(167,139,250,0.15); }
+
+.save-bar {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 16px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+
+@media (max-width: 640px) {
+  .att-summary { grid-template-columns: repeat(2, 1fr); }
+  .att-row { flex-direction: column; align-items: flex-start; }
+  .status-btn { padding: 5px 8px; font-size: 11px; }
+}
